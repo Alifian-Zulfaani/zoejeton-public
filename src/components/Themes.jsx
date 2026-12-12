@@ -1,33 +1,35 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { parse } from 'yaml';
+import { useTemplates } from '../hooks/useTemplates';
+import SectionHeader from './ui/SectionHeader';
+import StatusState from './ui/StatusState';
 
 export default function Themes() {
   const [selectedTheme, setSelectedTheme] = useState(0);
-  const [themes, setThemes] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const { templates: themes, loading, error } = useTemplates();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    fetch('/data/templates.yml')
-      .then(res => res.text())
-      .then(text => {
-        const data = parse(text);
-        if (data && data.templates) {
-          setThemes(data.templates);
-        }
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error("Error loading themes:", err);
-        setLoading(false);
-      });
-  }, []);
+  const handleCycleTheme = (direction) => {
+    if (themes.length === 0) return;
+    setSelectedTheme((prev) => (prev + direction + themes.length) % themes.length);
+  };
 
   if (loading) {
     return (
-      <section id="themes" className="py-24 bg-surface px-gutter border-b-4 border-on-background flex items-center justify-center">
-        <div className="font-display-lg text-2xl uppercase animate-pulse">Loading Themes...</div>
+      <section id="themes" className="bg-surface px-gutter border-b-4 border-on-background">
+        <StatusState title="Loading Themes..." loading fullScreen={false} />
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section id="themes" className="bg-surface px-gutter border-b-4 border-on-background">
+        <StatusState
+          title="Gagal Memuat Tema"
+          description="Terjadi kendala saat mengambil daftar tema. Silakan muat ulang halaman."
+          fullScreen={false}
+        />
       </section>
     );
   }
@@ -35,34 +37,38 @@ export default function Themes() {
   return (
     <section id="themes" className="py-24 bg-surface px-gutter border-b-4 border-on-background">
       <div className="max-w-container-max mx-auto">
-        
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div>
-            <div className="inline-block bg-secondary text-on-secondary px-3 py-1 font-label-caps text-xs font-bold uppercase mb-4 tracking-wider">
-              Galeri Desain
+        <SectionHeader
+          badge="Galeri Desain"
+          badgeClassName="bg-secondary text-on-secondary"
+          title="PILIHAN TEMA TERBAIK"
+          description="Pilih dari katalog tema undangan digital premium kami. Setiap tema dirancang khusus agar tampil menakjubkan di semua perangkat."
+          descriptionClassName="mt-4"
+          action={
+            <div className="flex gap-4">
+              <button
+                type="button"
+                onClick={() => handleCycleTheme(-1)}
+                aria-label="Tema sebelumnya"
+                className="w-12 h-12 bg-surface brutalist-border flex items-center justify-center hover:bg-primary-container transition-colors active:translate-x-[2px] active:translate-y-[2px]"
+              >
+                <span className="material-symbols-outlined font-black">arrow_back</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleCycleTheme(1)}
+                aria-label="Tema berikutnya"
+                className="w-12 h-12 bg-primary-container brutalist-border flex items-center justify-center hover:bg-primary hover:text-white transition-colors active:translate-x-[2px] active:translate-y-[2px]"
+              >
+                <span className="material-symbols-outlined font-black">arrow_forward</span>
+              </button>
             </div>
-            <h2 className="font-display-lg text-headline-lg uppercase leading-none">
-              PILIHAN TEMA TERBAIK
-            </h2>
-            <p className="font-body-lg text-on-surface-variant max-w-xl mt-4">
-              Pilih dari katalog tema undangan digital premium kami. Setiap tema dirancang khusus agar tampil menakjubkan di semua perangkat.
-            </p>
-          </div>
-          <div className="flex gap-4">
-            <button className="w-12 h-12 bg-surface brutalist-border flex items-center justify-center hover:bg-primary-container transition-colors active:translate-x-[2px] active:translate-y-[2px]">
-              <span className="material-symbols-outlined font-black">arrow_back</span>
-            </button>
-            <button className="w-12 h-12 bg-primary-container brutalist-border flex items-center justify-center hover:bg-primary hover:text-white transition-colors active:translate-x-[2px] active:translate-y-[2px]">
-              <span className="material-symbols-outlined font-black">arrow_forward</span>
-            </button>
-          </div>
-        </div>
+          }
+        />
 
         {/* Themes Grid */}
         <div className="grid md:grid-cols-3 gap-10">
           {themes.map((theme, index) => (
-            <div 
+            <div
               key={theme.id || index}
               onClick={() => setSelectedTheme(index)}
               className={`brutalist-card brutalist-card-hover bg-surface-container-low p-6 cursor-pointer flex flex-col justify-between transition-all ${
@@ -70,12 +76,13 @@ export default function Themes() {
               }`}
             >
               {/* Theme Mockup Card Preview */}
-              <div className={`w-full aspect-[4/3] ${theme.bg} brutalist-border p-4 flex flex-col justify-between items-center relative overflow-hidden mb-6`}>
-                {/* Micro Dots Pattern */}
+              <div
+                className={`w-full aspect-[4/3] ${theme.bg} brutalist-border p-4 flex flex-col justify-between items-center relative overflow-hidden mb-6`}
+              >
                 <div className="absolute inset-0 bg-[radial-gradient(#1A1A1A_1px,transparent_1px)] [background-size:12px_12px] opacity-10" />
-                
+
                 <div className="w-full flex justify-between items-center z-10">
-                  <span className={`text-[8px] font-label-bold px-2 py-0.5 bg-white/80 brutalist-border scale-90`}>
+                  <span className="text-[8px] font-label-bold px-2 py-0.5 bg-white/80 brutalist-border scale-90">
                     ZOEJETON.COM
                   </span>
                   <span className="material-symbols-outlined text-sm font-black text-on-background/60">
@@ -84,16 +91,21 @@ export default function Themes() {
                 </div>
 
                 <div className="text-center z-10">
-                  <p className={`text-[9px] uppercase tracking-widest ${theme.textColor} opacity-80 font-label-bold`}>
+                  <p
+                    className={`text-[9px] uppercase tracking-widest ${theme.textColor} opacity-80 font-label-bold`}
+                  >
                     The Wedding of
                   </p>
-                  <h4 className={`text-xl md:text-2xl mt-1 font-bold ${theme.textColor} ${theme.fontStyle}`}>
+                  <h4
+                    className={`text-xl md:text-2xl mt-1 font-bold ${theme.textColor} ${theme.fontStyle}`}
+                  >
                     {theme.previewText}
                   </h4>
                 </div>
 
                 <div className="w-full flex justify-center z-10">
-                  <button 
+                  <button
+                    type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       navigate(`/demo/${theme.id}`);
@@ -122,8 +134,11 @@ export default function Themes() {
                 </div>
 
                 <div className="pt-4 flex items-center justify-between border-t-2 border-surface-container-highest">
-                  <span className="font-label-bold text-xs text-on-surface-variant">Rekomendasi Tema</span>
-                  <button 
+                  <span className="font-label-bold text-xs text-on-surface-variant">
+                    Rekomendasi Tema
+                  </span>
+                  <button
+                    type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       navigate(`/demo/${theme.id}`);

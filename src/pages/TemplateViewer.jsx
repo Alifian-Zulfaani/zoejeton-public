@@ -1,26 +1,27 @@
-import { useParams } from 'react-router-dom';
-import SageEthereal from '../templates/SageEthereal';
-import TerracottaBold from '../templates/TerracottaBold';
-import ChampagneRoyal from '../templates/ChampagneRoyal';
+import { Suspense } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { TEMPLATE_REGISTRY } from '../data/templatesRegistry';
+import StatusState from '../components/ui/StatusState';
 
 export default function TemplateViewer() {
   const { id } = useParams();
+  const navigate = useNavigate();
+  const TemplateComponent = TEMPLATE_REGISTRY[id];
 
-  switch (id) {
-    case 'sage-ethereal':
-      return <SageEthereal />;
-    case 'terracotta-bold':
-      return <TerracottaBold />;
-    case 'champagne-royal':
-      return <ChampagneRoyal />;
-    default:
-      return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-100">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold text-gray-800">Template Not Found</h2>
-            <p className="text-gray-500 mt-2">The requested template '{id}' does not exist.</p>
-          </div>
-        </div>
-      );
+  if (!TemplateComponent) {
+    return (
+      <StatusState
+        title="Template Tidak Ditemukan"
+        description={`Template dengan ID '${id}' belum tersedia.`}
+        actionLabel="Kembali ke Beranda"
+        onAction={() => navigate('/')}
+      />
+    );
   }
+
+  return (
+    <Suspense fallback={<StatusState title="Memuat Template..." loading />}>
+      <TemplateComponent />
+    </Suspense>
+  );
 }

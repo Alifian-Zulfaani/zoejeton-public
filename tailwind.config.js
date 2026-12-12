@@ -71,22 +71,26 @@ export default {
               "margin-mobile": "16px"
       },
       "fontFamily": {
-              "body-md": ["Hanken Grotesk"],
-              "headline-lg": ["Anybody"],
-              "display-lg": ["Anybody"],
-              "headline-md": ["Anybody"],
-              "body-lg": ["Hanken Grotesk"],
-              "label-bold": ["Space Grotesk"],
-              "headline-lg-mobile": ["Anybody"],
-              "anybody": ["Anybody"]
+              "body-md": ["Hanken Grotesk", "sans-serif"],
+              "headline-lg": ["Anybody", "sans-serif"],
+              "display-lg": ["Anybody", "sans-serif"],
+              "display-md": ["Anybody", "sans-serif"],
+              "headline-md": ["Anybody", "sans-serif"],
+              "body-lg": ["Hanken Grotesk", "sans-serif"],
+              "label-bold": ["Space Grotesk", "sans-serif"],
+              "label-caps": ["Space Grotesk", "sans-serif"],
+              "headline-lg-mobile": ["Anybody", "sans-serif"],
+              "anybody": ["Anybody", "sans-serif"]
       },
       "fontSize": {
               "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "500"}],
               "headline-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
               "display-lg": ["72px", {"lineHeight": "72px", "letterSpacing": "-0.04em", "fontWeight": "900"}],
+              "display-md": ["44px", {"lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "900"}],
               "headline-md": ["32px", {"lineHeight": "36px", "fontWeight": "700"}],
               "body-lg": ["20px", {"lineHeight": "30px", "fontWeight": "500"}],
               "label-bold": ["14px", {"lineHeight": "16px", "fontWeight": "700"}],
+              "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700"}],
               "headline-lg-mobile": ["32px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
       }
     },

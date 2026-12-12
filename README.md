@@ -58,19 +58,25 @@ npm run build
 ## 📂 Struktur Folder
 ```text
 zoejeton/
-├── public/                 # Aset statis public (Favicon, dll)
+├── public/                 # Aset statis public (favicon.svg, data/templates.yml)
 ├── src/
-│   ├── assets/             # Aset gambar & ilustrasi
-│   ├── components/         # Komponen Modular Landing Page
+│   ├── components/         # Komponen Modular Landing Page & UI Reusable
+│   │   ├── templates/      # Wrapper & komponen bersama untuk template undangan
+│   │   ├── ui/             # Primitif UI reusable (SectionHeader, PhoneFrame, StatusState)
+│   │   ├── FAQ.jsx         # Accordion Pertanyaan Umum
+│   │   ├── Features.jsx    # Fitur-fitur Aplikasi
+│   │   ├── Footer.jsx      # Logo branding & copyright
 │   │   ├── Header.jsx      # Navigation Bar & Mobile Drawer
 │   │   ├── Hero.jsx        # Landing Hero & Phone Preview Mockup
-│   │   ├── Features.jsx    # Fitur-fitur Aplikasi
-│   │   ├── Themes.jsx      # Galeri Pilihan Tema Premium
-│   │   ├── Testimonials.jsx# Kumpulan Kisah Sukses Pengguna
 │   │   ├── Pricing.jsx     # Paket Harga Rupiah
-│   │   ├── FAQ.jsx         # Accordion Pertanyaan Umum
-│   │   └── Footer.jsx      # Logo branding & copyright
-│   ├── App.jsx             # Root layout perakitan komponen
+│   │   ├── ScrollToTop.jsx # Tombol kembali ke atas
+│   │   ├── Testimonials.jsx# Kumpulan Kisah Sukses Pengguna
+│   │   └── Themes.jsx      # Galeri Pilihan Tema Premium
+│   ├── data/               # Data terpusat landing page & registry template
+│   ├── hooks/              # Custom React Hooks / Composables (useTemplates, useScrollSpy, dll)
+│   ├── pages/              # Halaman route (Home, LiveDemo, TemplateViewer)
+│   ├── templates/          # Desain template undangan (lazy-loaded)
+│   ├── App.jsx             # Root router & code-splitting Suspense
 │   ├── index.css           # Custom CSS & keyframes brutalist
 │   └── main.jsx            # Entry point React
 ├── index.html              # Main HTML template
