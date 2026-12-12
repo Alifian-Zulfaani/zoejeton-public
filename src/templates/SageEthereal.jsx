@@ -1,5 +1,6 @@
 import InvitationShell from '../components/templates/InvitationShell';
 import MapEmbed from '../components/templates/MapEmbed';
+import Icon from '../components/ui/Icon';
 
 export default function SageEthereal() {
   return (
@@ -29,6 +30,9 @@ export default function SageEthereal() {
         <img
           src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80"
           alt="Wedding Floral"
+          width="400"
+          height="400"
+          loading="lazy"
           className="w-32 h-32 object-cover rounded-full mx-auto mb-8 border-4 border-[#1C3A27] shadow-sm"
         />
         <h2 className="text-2xl font-bold mb-4">Assalamu&apos;alaikum Wr. Wb.</h2>
@@ -50,6 +54,9 @@ export default function SageEthereal() {
             <img
               src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80"
               alt="Ariya Pratama"
+              width="400"
+              height="400"
+              loading="lazy"
               className="w-full h-full object-cover rounded-t-full"
             />
           </div>
@@ -62,7 +69,7 @@ export default function SageEthereal() {
             aria-label="Instagram Ariya"
             className="inline-block mt-4 text-[#1C3A27] opacity-60 hover:opacity-100"
           >
-            <span className="material-symbols-outlined text-xl">photo_camera</span>
+            <Icon name="photo_camera" className="w-5 h-5" />
           </a>
         </div>
 
@@ -73,6 +80,9 @@ export default function SageEthereal() {
             <img
               src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
               alt="Kirana Larasati"
+              width="400"
+              height="400"
+              loading="lazy"
               className="w-full h-full object-cover rounded-t-full"
             />
           </div>
@@ -85,7 +95,7 @@ export default function SageEthereal() {
             aria-label="Instagram Kirana"
             className="inline-block mt-4 text-[#1C3A27] opacity-60 hover:opacity-100"
           >
-            <span className="material-symbols-outlined text-xl">photo_camera</span>
+            <Icon name="photo_camera" className="w-5 h-5" />
           </a>
         </div>
       </section>

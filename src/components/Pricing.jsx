@@ -1,11 +1,12 @@
 import { PRICING_PLANS } from '../data/landing';
 import SectionHeader from './ui/SectionHeader';
+import Icon from './ui/Icon';
 
 export default function Pricing() {
   return (
     <section
       id="pricing"
-      className="py-24 px-gutter bg-surface-container-low border-b-4 border-on-background"
+      className="scroll-mt-20 py-24 px-gutter bg-surface-container-low border-b-4 border-on-background"
     >
       <div className="max-w-container-max mx-auto">
         <SectionHeader
@@ -24,12 +25,12 @@ export default function Pricing() {
               className={`flex ${plan.featured ? 'md:-translate-y-4 md:scale-105 z-10' : ''}`}
             >
               <div
-                className={`brutalist-card brutalist-card-hover w-full p-10 flex flex-col justify-between relative ${
+                className={`brutalist-card brutalist-card-hover w-full p-8 lg:p-10 flex flex-col justify-between relative ${
                   plan.featured ? 'bg-primary-container' : 'bg-surface'
                 }`}
               >
                 {plan.badge && (
-                  <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-secondary text-on-secondary px-5 py-1.5 font-label-bold text-xs uppercase tracking-widest brutalist-border rotate-[-2deg]">
+                  <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-secondary text-on-secondary px-5 py-1.5 font-label-bold text-xs uppercase tracking-widest brutalist-border rotate-[-2deg] whitespace-nowrap">
                     {plan.badge}
                   </div>
                 )}
@@ -43,9 +44,9 @@ export default function Pricing() {
                     {plan.name}
                   </h3>
                   <p className="text-xs text-on-surface-variant mb-6">{plan.description}</p>
-                  <div className="flex items-baseline gap-1 mb-8">
+                  <div className="flex flex-wrap items-baseline gap-1.5 mb-8">
                     <span
-                      className={`font-display-lg text-4xl lg:text-display-md font-black leading-none ${
+                      className={`font-display-lg text-3xl lg:text-display-md font-black leading-none whitespace-nowrap ${
                         plan.featured ? 'text-primary' : ''
                       }`}
                     >
@@ -53,7 +54,7 @@ export default function Pricing() {
                     </span>
                     {plan.period && (
                       <span
-                        className={`font-label-bold text-xs uppercase ${
+                        className={`font-label-bold text-xs uppercase whitespace-nowrap ${
                           plan.featured ? 'text-primary' : 'text-on-surface-variant'
                         }`}
                       >
@@ -74,13 +75,11 @@ export default function Pricing() {
                           plan.featured ? 'font-bold text-primary' : 'text-on-surface-variant'
                         }`}
                       >
-                        <span
-                          className={`material-symbols-outlined font-black text-lg ${
-                            plan.featured ? '' : 'text-secondary'
-                          }`}
-                        >
-                          check_circle
-                        </span>
+                        <Icon
+                          name="check_circle"
+                          className={`w-5 h-5 ${plan.featured ? '' : 'text-secondary'}`}
+                          strokeWidth={2.4}
+                        />
                         {item}
                       </li>
                     ))}

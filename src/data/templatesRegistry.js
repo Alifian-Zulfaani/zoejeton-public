@@ -1,7 +1,7 @@
 import { lazy } from 'react';
 
 /**
- * Lazy-loaded registry mapping template IDs (from templates.yml) to React components.
+ * Lazy-loaded registry mapping template IDs (from templates.js) to React components.
  * Add new wedding templates here so they are automatically code-split.
  */
 export const TEMPLATE_REGISTRY = {

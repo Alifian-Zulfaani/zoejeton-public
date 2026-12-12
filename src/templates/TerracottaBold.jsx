@@ -56,6 +56,9 @@ export default function TerracottaBold() {
           <img
             src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80"
             alt="Dani Kusuma"
+            width="600"
+            height="600"
+            loading="lazy"
             className="w-full aspect-square object-cover relative z-10 border-4 border-[#8B3C2A] grayscale hover:grayscale-0 transition-all duration-500"
           />
           <div className="mt-8 relative z-10 bg-[#F2DDD9] border-4 border-[#8B3C2A] p-4 text-center">
@@ -73,6 +76,9 @@ export default function TerracottaBold() {
           <img
             src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"
             alt="Sara Wijaya"
+            width="600"
+            height="600"
+            loading="lazy"
             className="w-full aspect-square object-cover relative z-10 border-4 border-[#8B3C2A] grayscale hover:grayscale-0 transition-all duration-500"
           />
           <div className="mt-8 relative z-10 bg-[#F2DDD9] border-4 border-[#8B3C2A] p-4 text-center">

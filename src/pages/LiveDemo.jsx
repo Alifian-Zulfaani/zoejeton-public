@@ -1,40 +1,35 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { useTemplates } from '../hooks/useTemplates';
+import { TEMPLATES } from '../data/templates';
 import PhoneFrame from '../components/ui/PhoneFrame';
 import StatusState from '../components/ui/StatusState';
+import Icon from '../components/ui/Icon';
 
 export default function LiveDemo() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { templates, loading, error } = useTemplates();
   const [deviceView, setDeviceView] = useState('mobile'); // 'mobile' | 'desktop'
 
   const activeTemplate = useMemo(() => {
-    if (templates.length === 0) return null;
-    return templates.find((t) => t.id === id) || templates[0];
-  }, [templates, id]);
+    if (TEMPLATES.length === 0) return null;
+    return TEMPLATES.find((t) => t.id === id) || TEMPLATES[0];
+  }, [id]);
 
   useEffect(() => {
-    if (!loading && templates.length > 0 && !templates.some((t) => t.id === id)) {
-      navigate(`/demo/${templates[0].id}`, { replace: true });
+    if (TEMPLATES.length > 0 && !TEMPLATES.some((t) => t.id === id)) {
+      navigate(`/demo/${TEMPLATES[0].id}`, { replace: true });
     }
-  }, [loading, templates, id, navigate]);
+  }, [id, navigate]);
 
   const handleTemplateChange = (template) => {
     if (!template) return;
     navigate(`/demo/${template.id}`);
   };
 
-  if (loading) {
-    return <StatusState title="Loading Demo..." loading />;
-  }
-
-  if (error || !activeTemplate) {
+  if (!activeTemplate) {
     return (
       <StatusState
         title="Template tidak ditemukan"
-        description={error ? 'Gagal memuat daftar template.' : undefined}
         actionLabel="Kembali ke Beranda"
         onAction={() => navigate('/')}
       />
@@ -51,10 +46,8 @@ export default function LiveDemo() {
     />
   ) : (
     <div className="w-full h-full flex flex-col items-center justify-center text-center p-8 bg-surface-container-lowest">
-      <span className="material-symbols-outlined text-6xl text-on-surface-variant mb-4 opacity-50">
-        web
-      </span>
-      <h3 className="font-headline-md text-xl font-bold uppercase mb-2">Demo Tidak Tersedia</h3>
+      <Icon name="web" className="w-16 h-16 text-on-surface-variant mb-4 opacity-50" strokeWidth={1.6} />
+      <h2 className="font-headline-md text-xl font-bold uppercase mb-2">Demo Tidak Tersedia</h2>
       <p className="text-sm font-body-md text-on-surface-variant max-w-sm">
         URL live demo untuk template ini belum diatur.
       </p>
@@ -73,7 +66,7 @@ export default function LiveDemo() {
             title="Kembali ke Beranda"
             aria-label="Kembali ke Beranda"
           >
-            <span className="material-symbols-outlined font-black">close</span>
+            <Icon name="close" className="w-5 h-5" strokeWidth={2.8} />
           </button>
           <div className="hidden md:block">
             <h1 className="font-headline-md text-xl uppercase font-black tracking-wide">
@@ -98,7 +91,7 @@ export default function LiveDemo() {
             title="Mobile View"
             aria-label="Tampilan Mobile"
           >
-            <span className="material-symbols-outlined text-sm">smartphone</span>
+            <Icon name="smartphone" className="w-4 h-4" strokeWidth={2.2} />
           </button>
           <button
             type="button"
@@ -111,7 +104,7 @@ export default function LiveDemo() {
             title="Desktop View"
             aria-label="Tampilan Desktop"
           >
-            <span className="material-symbols-outlined text-sm">desktop_windows</span>
+            <Icon name="desktop_windows" className="w-4 h-4" strokeWidth={2.2} />
           </button>
         </div>
 
@@ -121,20 +114,22 @@ export default function LiveDemo() {
             <select
               value={activeTemplate.id}
               onChange={(e) =>
-                handleTemplateChange(templates.find((t) => t.id === e.target.value))
+                handleTemplateChange(TEMPLATES.find((t) => t.id === e.target.value))
               }
               aria-label="Pilih Template"
               className="appearance-none bg-surface brutalist-border font-label-bold uppercase text-xs px-4 py-2 pr-10 focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
             >
-              {templates.map((t) => (
+              {TEMPLATES.map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.name}
                 </option>
               ))}
             </select>
-            <span className="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-sm font-black">
-              expand_more
-            </span>
+            <Icon
+              name="expand_more"
+              className="w-4 h-4 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              strokeWidth={2.8}
+            />
           </div>
 
           <button
@@ -168,7 +163,7 @@ export default function LiveDemo() {
 
       {/* Mobile Template Selector (Bottom Bar) */}
       <div className="md:hidden h-16 bg-surface border-t-4 border-on-background flex items-center px-4 shrink-0 overflow-x-auto gap-2">
-        {templates.map((t) => (
+        {TEMPLATES.map((t) => (
           <button
             type="button"
             key={t.id}

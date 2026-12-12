@@ -58,11 +58,11 @@ npm run build
 ## 📂 Struktur Folder
 ```text
 zoejeton/
-├── public/                 # Aset statis public (favicon.svg, data/templates.yml)
+├── public/                 # Aset statis public (favicon.svg, robots.txt)
 ├── src/
 │   ├── components/         # Komponen Modular Landing Page & UI Reusable
 │   │   ├── templates/      # Wrapper & komponen bersama untuk template undangan
-│   │   ├── ui/             # Primitif UI reusable (SectionHeader, PhoneFrame, StatusState)
+│   │   ├── ui/             # Primitif UI reusable (Icon, SectionHeader, PhoneFrame, StatusState)
 │   │   ├── FAQ.jsx         # Accordion Pertanyaan Umum
 │   │   ├── Features.jsx    # Fitur-fitur Aplikasi
 │   │   ├── Footer.jsx      # Logo branding & copyright
@@ -72,8 +72,8 @@ zoejeton/
 │   │   ├── ScrollToTop.jsx # Tombol kembali ke atas
 │   │   ├── Testimonials.jsx# Kumpulan Kisah Sukses Pengguna
 │   │   └── Themes.jsx      # Galeri Pilihan Tema Premium
-│   ├── data/               # Data terpusat landing page & registry template
-│   ├── hooks/              # Custom React Hooks / Composables (useTemplates, useScrollSpy, dll)
+│   ├── data/               # Data terpusat landing page, katalog tema & registry
+│   ├── hooks/              # Custom React Hooks / Composables (useScrollSpy, useCountdown, dll)
 │   ├── pages/              # Halaman route (Home, LiveDemo, TemplateViewer)
 │   ├── templates/          # Desain template undangan (lazy-loaded)
 │   ├── App.jsx             # Root router & code-splitting Suspense

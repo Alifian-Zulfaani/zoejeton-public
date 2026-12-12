@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import { HERO_MOCKUP_INITIAL_TIME, HERO_STATS } from '../data/landing';
 import { useCountdown } from '../hooks/useCountdown';
 import PhoneFrame from './ui/PhoneFrame';
+import Icon from './ui/Icon';
 
 export default function Hero() {
   const timeLeft = useCountdown(HERO_MOCKUP_INITIAL_TIME);
@@ -16,11 +17,11 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[auto] lg:min-h-[800px] flex flex-col lg:flex-row items-center px-margin-mobile md:px-margin-desktop py-16 lg:py-24 max-w-container-max mx-auto gap-16 overflow-hidden"
+      className="scroll-mt-20 relative min-h-[auto] lg:min-h-[800px] flex flex-col lg:flex-row items-center px-margin-mobile md:px-margin-desktop py-16 lg:py-24 max-w-container-max mx-auto gap-16 overflow-hidden"
     >
-      {/* Background Accent Blobs */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary-container/20 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary-container/20 rounded-full blur-3xl pointer-events-none -z-10" />
+      {/* Background Accent Blobs (hidden on mobile to reduce GPU overdraw) */}
+      <div className="hidden md:block absolute top-0 right-0 w-96 h-96 bg-primary-container/20 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="hidden md:block absolute bottom-0 left-0 w-96 h-96 bg-secondary-container/20 rounded-full blur-3xl pointer-events-none -z-10" />
 
       {/* Left Content Column */}
       <div className="flex-1 space-y-6 md:space-y-8 z-10 text-center lg:text-left">
@@ -50,7 +51,7 @@ export default function Hero() {
             href="#themes"
             className="px-8 py-4 bg-surface text-on-surface font-headline-md brutalist-btn uppercase flex items-center justify-center gap-2 w-full sm:w-auto text-center font-bold"
           >
-            <span className="material-symbols-outlined font-black">visibility</span> Lihat Tema
+            <Icon name="visibility" className="w-5 h-5" strokeWidth={2.5} /> Lihat Tema
           </a>
         </div>
 
@@ -58,9 +59,9 @@ export default function Hero() {
         <div className="grid grid-cols-3 gap-4 pt-6 border-t-2 border-surface-container-highest max-w-md mx-auto lg:mx-0">
           {HERO_STATS.map((stat) => (
             <div key={stat.label}>
-              <h4 className={`font-display-lg text-2xl md:text-3xl font-black ${stat.colorClass}`}>
+              <p className={`font-display-lg text-2xl md:text-3xl font-black ${stat.colorClass}`}>
                 {stat.value}
-              </h4>
+              </p>
               <p className="font-label-bold text-xs uppercase text-on-surface-variant">
                 {stat.label}
               </p>
@@ -71,7 +72,6 @@ export default function Hero() {
 
       {/* Right Column: Interactive Phone Mockup */}
       <div className="flex-1 relative w-full h-auto flex justify-center items-center py-8 lg:py-0">
-        {/* Decorative Grid Behind Mockup */}
         <div className="absolute w-[360px] h-[360px] border-4 border-dashed border-surface-container-highest rounded-full -z-10 animate-[spin_60s_linear_infinite] hidden sm:block" />
 
         <PhoneFrame
@@ -86,11 +86,10 @@ export default function Hero() {
               <span className="bg-on-background text-surface px-2 py-0.5 font-label-caps text-[9px] font-bold uppercase tracking-wider">
                 The Wedding of
               </span>
-              <h3 className="font-display-lg text-2xl text-on-background mt-1 font-black leading-none uppercase">
+              <p className="font-display-lg text-2xl text-on-background mt-1 font-black leading-none uppercase">
                 Ariya & Kirana
-              </h3>
+              </p>
             </div>
-            {/* Badge Rotation */}
             <div className="absolute top-4 right-4 bg-tertiary text-on-tertiary px-3 py-1 text-[9px] font-label-bold rotate-12 brutalist-border scale-90">
               26 JULI 2026
             </div>
@@ -132,16 +131,14 @@ export default function Hero() {
               href="#themes"
               className="w-full py-2.5 bg-primary text-on-primary font-label-bold text-[11px] uppercase brutalist-border brutalist-shadow-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center justify-center gap-1.5 font-bold"
             >
-              <span className="material-symbols-outlined text-[14px] font-black">mail</span>
+              <Icon name="mail" className="w-3.5 h-3.5" strokeWidth={2.5} />
               Konfirmasi Kehadiran
             </a>
           </div>
 
           {/* Audio Indicator */}
           <div className="absolute bottom-4 right-4 w-8 h-8 rounded-full bg-surface border-2 border-on-background flex items-center justify-center shadow-[2px_2px_0px_#1A1A1A] animate-bounce">
-            <span className="material-symbols-outlined text-xs font-black text-on-surface">
-              volume_up
-            </span>
+            <Icon name="volume_up" className="w-3.5 h-3.5 text-on-surface" strokeWidth={2.5} />
           </div>
         </PhoneFrame>
       </div>

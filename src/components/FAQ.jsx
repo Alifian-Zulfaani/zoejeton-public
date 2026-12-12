@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FAQS } from '../data/landing';
 import SectionHeader from './ui/SectionHeader';
+import Icon from './ui/Icon';
 
 function FaqItem({ question, answer, isOpen, onClick }) {
   return (
@@ -14,13 +15,13 @@ function FaqItem({ question, answer, isOpen, onClick }) {
         <span className="pr-4 text-lg md:text-headline-md font-bold text-on-surface">
           {question}
         </span>
-        <span
-          className={`material-symbols-outlined transition-transform duration-300 font-black text-2xl ${
+        <Icon
+          name="expand_more"
+          className={`w-6 h-6 transition-transform duration-300 ${
             isOpen ? 'rotate-180 text-primary' : 'text-on-surface/50'
           }`}
-        >
-          expand_more
-        </span>
+          strokeWidth={2.8}
+        />
       </button>
       <div
         className={`grid transition-all duration-300 ease-in-out ${
@@ -43,7 +44,7 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="py-24 bg-primary-container px-gutter border-b-4 border-on-background"
+      className="scroll-mt-20 py-24 bg-primary-container px-gutter border-b-4 border-on-background"
     >
       <div className="max-w-3xl mx-auto">
         <SectionHeader badge="Pertanyaan Populer" title="Pertanyaan Umum" align="center" />

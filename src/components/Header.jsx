@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { NAV_ITEMS } from '../data/landing';
 import { useScrollSpy } from '../hooks/useScrollSpy';
+import Icon from './ui/Icon';
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
@@ -10,11 +11,14 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 w-full z-50 bg-surface border-b-4 border-on-background">
-      <nav className="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto relative">
+      <nav
+        aria-label="Navigasi Utama"
+        className="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto relative"
+      >
         {/* Brand Logo */}
         <div className="flex items-center">
           <a
-            href="#"
+            href="#hero"
             className="text-headline-md font-display-lg font-black tracking-tighter text-on-surface uppercase select-none hover:text-primary transition-colors"
           >
             ZOEJETON
@@ -49,14 +53,13 @@ export default function Header() {
 
           {/* Hamburger Menu Toggle Button */}
           <button
+            type="button"
             onClick={() => setIsMenuOpen((prev) => !prev)}
             className="md:hidden p-2 brutalist-border bg-surface-container-low text-on-surface hover:bg-primary-container transition-all active:translate-x-[2px] active:translate-y-[2px]"
             aria-label="Toggle Menu"
             aria-expanded={isMenuOpen}
           >
-            <span className="material-symbols-outlined text-2xl font-black block">
-              {isMenuOpen ? 'close' : 'menu'}
-            </span>
+            <Icon name={isMenuOpen ? 'close' : 'menu'} className="w-6 h-6 block" strokeWidth={2.8} />
           </button>
         </div>
 

@@ -21,8 +21,9 @@ export default function Footer() {
                   className="w-14 h-14 border-4 border-surface flex items-center justify-center hover:bg-primary hover:text-white transition-colors"
                   href={social.href}
                   aria-label={social.label}
+                  {...(social.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 >
-                  <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                  <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                     <path d={social.path} />
                   </svg>
                 </a>
@@ -31,10 +32,10 @@ export default function Footer() {
           </div>
 
           {FOOTER_COLUMNS.map((col) => (
-            <div key={col.title}>
-              <h5 className="font-label-bold text-lg uppercase mb-8 text-primary-fixed">
+            <nav key={col.title} aria-label={col.title}>
+              <h2 className="font-label-bold text-lg uppercase mb-8 text-primary-fixed">
                 {col.title}
-              </h5>
+              </h2>
               <ul className="space-y-6">
                 {col.links.map((link) => (
                   <li key={link.label}>
@@ -52,12 +53,15 @@ export default function Footer() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           ))}
         </div>
 
         {/* Watermark Section (Only top half of the letters visible) */}
-        <div className="relative overflow-hidden h-[8.1vw] xl:h-[105px] w-full mt-12">
+        <div
+          aria-hidden="true"
+          className="relative overflow-hidden h-[8.1vw] xl:h-[105px] w-full mt-12"
+        >
           <span className="text-[16.2vw] xl:text-[210px] font-display-lg font-black uppercase leading-none opacity-10 select-none pointer-events-none absolute top-0 left-0">
             ZOEJETON
           </span>

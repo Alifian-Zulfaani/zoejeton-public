@@ -1,4 +1,5 @@
 import { useScrollThreshold } from '../hooks/useScrollThreshold';
+import Icon from './ui/Icon';
 
 export default function ScrollToTop() {
   const isVisible = useScrollThreshold(400);
@@ -24,7 +25,7 @@ export default function ScrollToTop() {
         className="w-14 h-14 rounded flex items-center justify-center brutalist-btn bg-secondary text-white hover:bg-secondary-fixed-dim"
         aria-label="Kembali ke atas"
       >
-        <span className="material-symbols-outlined font-black text-2xl">arrow_upward</span>
+        <Icon name="arrow_upward" className="w-6 h-6" strokeWidth={2.8} />
       </button>
     </div>
   );

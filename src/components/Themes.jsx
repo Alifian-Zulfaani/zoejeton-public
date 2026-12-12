@@ -1,41 +1,22 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useTemplates } from '../hooks/useTemplates';
+import { TEMPLATES } from '../data/templates';
 import SectionHeader from './ui/SectionHeader';
-import StatusState from './ui/StatusState';
+import Icon from './ui/Icon';
 
 export default function Themes() {
   const [selectedTheme, setSelectedTheme] = useState(0);
-  const { templates: themes, loading, error } = useTemplates();
   const navigate = useNavigate();
 
   const handleCycleTheme = (direction) => {
-    if (themes.length === 0) return;
-    setSelectedTheme((prev) => (prev + direction + themes.length) % themes.length);
+    setSelectedTheme((prev) => (prev + direction + TEMPLATES.length) % TEMPLATES.length);
   };
 
-  if (loading) {
-    return (
-      <section id="themes" className="bg-surface px-gutter border-b-4 border-on-background">
-        <StatusState title="Loading Themes..." loading fullScreen={false} />
-      </section>
-    );
-  }
-
-  if (error) {
-    return (
-      <section id="themes" className="bg-surface px-gutter border-b-4 border-on-background">
-        <StatusState
-          title="Gagal Memuat Tema"
-          description="Terjadi kendala saat mengambil daftar tema. Silakan muat ulang halaman."
-          fullScreen={false}
-        />
-      </section>
-    );
-  }
-
   return (
-    <section id="themes" className="py-24 bg-surface px-gutter border-b-4 border-on-background">
+    <section
+      id="themes"
+      className="scroll-mt-20 py-24 bg-surface px-gutter border-b-4 border-on-background"
+    >
       <div className="max-w-container-max mx-auto">
         <SectionHeader
           badge="Galeri Desain"
@@ -51,7 +32,7 @@ export default function Themes() {
                 aria-label="Tema sebelumnya"
                 className="w-12 h-12 bg-surface brutalist-border flex items-center justify-center hover:bg-primary-container transition-colors active:translate-x-[2px] active:translate-y-[2px]"
               >
-                <span className="material-symbols-outlined font-black">arrow_back</span>
+                <Icon name="arrow_back" className="w-5 h-5" strokeWidth={2.6} />
               </button>
               <button
                 type="button"
@@ -59,7 +40,7 @@ export default function Themes() {
                 aria-label="Tema berikutnya"
                 className="w-12 h-12 bg-primary-container brutalist-border flex items-center justify-center hover:bg-primary hover:text-white transition-colors active:translate-x-[2px] active:translate-y-[2px]"
               >
-                <span className="material-symbols-outlined font-black">arrow_forward</span>
+                <Icon name="arrow_forward" className="w-5 h-5" strokeWidth={2.6} />
               </button>
             </div>
           }
@@ -67,11 +48,10 @@ export default function Themes() {
 
         {/* Themes Grid */}
         <div className="grid md:grid-cols-3 gap-10">
-          {themes.map((theme, index) => (
-            <div
-              key={theme.id || index}
-              onClick={() => setSelectedTheme(index)}
-              className={`brutalist-card brutalist-card-hover bg-surface-container-low p-6 cursor-pointer flex flex-col justify-between transition-all ${
+          {TEMPLATES.map((theme, index) => (
+            <article
+              key={theme.id}
+              className={`brutalist-card brutalist-card-hover bg-surface-container-low p-6 flex flex-col justify-between transition-all ${
                 selectedTheme === index ? 'border-primary ring-2 ring-primary bg-surface' : ''
               }`}
             >
@@ -82,35 +62,30 @@ export default function Themes() {
                 <div className="absolute inset-0 bg-[radial-gradient(#1A1A1A_1px,transparent_1px)] [background-size:12px_12px] opacity-10" />
 
                 <div className="w-full flex justify-between items-center z-10">
-                  <span className="text-[8px] font-label-bold px-2 py-0.5 bg-white/80 brutalist-border scale-90">
+                  <span className="text-[8px] font-label-bold px-2 py-0.5 bg-white/90 text-on-background brutalist-border scale-90">
                     ZOEJETON.COM
                   </span>
-                  <span className="material-symbols-outlined text-sm font-black text-on-background/60">
-                    favorite
-                  </span>
+                  <Icon name="favorite" className="w-4 h-4 text-on-background/70" />
                 </div>
 
                 <div className="text-center z-10">
                   <p
-                    className={`text-[9px] uppercase tracking-widest ${theme.textColor} opacity-80 font-label-bold`}
+                    className={`text-[10px] uppercase tracking-widest ${theme.textColor} font-label-bold`}
                   >
                     The Wedding of
                   </p>
-                  <h4
+                  <p
                     className={`text-xl md:text-2xl mt-1 font-bold ${theme.textColor} ${theme.fontStyle}`}
                   >
                     {theme.previewText}
-                  </h4>
+                  </p>
                 </div>
 
                 <div className="w-full flex justify-center z-10">
                   <button
                     type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      navigate(`/demo/${theme.id}`);
-                    }}
-                    className={`px-4 py-1.5 ${theme.accentBg} ${theme.accentText} text-[8px] font-label-bold brutalist-border scale-90 hover:scale-100 transition-transform`}
+                    onClick={() => navigate(`/demo/${theme.id}`)}
+                    className={`px-4 py-1.5 ${theme.accentBg} ${theme.accentText} text-[9px] font-label-bold brutalist-border scale-90 hover:scale-100 transition-transform`}
                   >
                     LIHAT LIVE DEMO
                   </button>
@@ -134,22 +109,23 @@ export default function Themes() {
                 </div>
 
                 <div className="pt-4 flex items-center justify-between border-t-2 border-surface-container-highest">
-                  <span className="font-label-bold text-xs text-on-surface-variant">
-                    Rekomendasi Tema
-                  </span>
                   <button
                     type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      navigate(`/demo/${theme.id}`);
-                    }}
+                    onClick={() => setSelectedTheme(index)}
+                    className="font-label-bold text-xs text-on-surface-variant hover:text-primary transition-colors"
+                  >
+                    {selectedTheme === index ? 'Tema Dipilih' : 'Tandai Tema'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/demo/${theme.id}`)}
                     className="px-4 py-2 bg-on-background text-surface font-label-bold text-xs uppercase brutalist-border hover:bg-primary hover:text-on-primary transition-all"
                   >
                     Pilih Desain
                   </button>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

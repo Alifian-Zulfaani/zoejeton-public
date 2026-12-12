@@ -1,5 +1,6 @@
 import InvitationShell from '../components/templates/InvitationShell';
 import MapEmbed from '../components/templates/MapEmbed';
+import Icon from '../components/ui/Icon';
 
 export default function ChampagneRoyal() {
   return (
@@ -67,6 +68,9 @@ export default function ChampagneRoyal() {
             <img
               src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80"
               alt="Rama Pradita"
+              width="400"
+              height="533"
+              loading="lazy"
               className="w-full h-full object-cover rounded-t-full sepia-[0.3]"
             />
           </div>
@@ -84,6 +88,9 @@ export default function ChampagneRoyal() {
             <img
               src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
               alt="Shinta Ayu"
+              width="400"
+              height="533"
+              loading="lazy"
               className="w-full h-full object-cover rounded-t-full sepia-[0.3]"
             />
           </div>
@@ -103,7 +110,7 @@ export default function ChampagneRoyal() {
 
           <div className="bg-white/80 p-8 border border-[#D4AF37]/50 shadow-md relative z-10 mb-12">
             <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#FAF3DD] px-4 text-[#D4AF37]">
-              <span className="material-symbols-outlined">favorite</span>
+              <Icon name="favorite" className="w-6 h-6" />
             </div>
             <h3 className="text-xl uppercase tracking-widest mb-4 font-bold text-[#D4AF37]">
               Akad Nikah
@@ -121,7 +128,7 @@ export default function ChampagneRoyal() {
 
           <div className="bg-white/80 p-8 border border-[#D4AF37]/50 shadow-md relative z-10">
             <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#FAF3DD] px-4 text-[#D4AF37]">
-              <span className="material-symbols-outlined">celebration</span>
+              <Icon name="celebration" className="w-6 h-6" />
             </div>
             <h3 className="text-xl uppercase tracking-widest mb-4 font-bold text-[#D4AF37]">
               Resepsi
