@@ -1,28 +1,18 @@
-import Header from './components/Header';
-import Hero from './components/Hero';
-import Features from './components/Features';
-import Themes from './components/Themes';
-import Testimonials from './components/Testimonials';
-import FAQ from './components/FAQ';
-import Pricing from './components/Pricing';
-import Footer from './components/Footer';
-import ScrollToTop from './components/ScrollToTop';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Home from './pages/Home';
+import LiveDemo from './pages/LiveDemo';
+import TemplateViewer from './pages/TemplateViewer';
 
 function App() {
   return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <Features />
-        <Themes />
-        <Testimonials />
-        <Pricing />
-        <FAQ />
-      </main>
-      <Footer />
-      <ScrollToTop />
-    </>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/demo/:id" element={<LiveDemo />} />
+        <Route path="/demo" element={<LiveDemo />} />
+        <Route path="/template/:id" element={<TemplateViewer />} />
+      </Routes>
+    </Router>
   );
 }
 

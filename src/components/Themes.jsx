@@ -1,46 +1,36 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { parse } from 'yaml';
 
 export default function Themes() {
   const [selectedTheme, setSelectedTheme] = useState(0);
+  const [themes, setThemes] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
-  const themes = [
-    {
-      name: "Sage Ethereal",
-      tag: "FAVORIT 2026",
-      desc: "Perpaduan warna sage green lembut dan tipografi editorial modern untuk suasana pernikahan yang tenang, sakral, dan bersahaja.",
-      bg: "bg-[#E2ECD9]",
-      textColor: "text-[#1C3A27]",
-      accentBg: "bg-[#1C3A27]",
-      accentText: "text-white",
-      previewText: "Ariya & Kirana",
-      fontStyle: "font-serif",
-      accentBorder: "border-[#1C3A27]"
-    },
-    {
-      name: "Terracotta Bold",
-      tag: "BRUTALIST EDITORIAL",
-      desc: "Desain neo-brutalist dengan warna terracotta hangat dan garis tepi tebal yang mencolok. Sempurna untuk pasangan yang berani tampil beda.",
-      bg: "bg-[#F2DDD9]",
-      textColor: "text-[#8B3C2A]",
-      accentBg: "bg-[#8B3C2A]",
-      accentText: "text-white",
-      previewText: "DANI & SARA",
-      fontStyle: "font-sans font-black uppercase tracking-wider",
-      accentBorder: "border-[#8B3C2A]"
-    },
-    {
-      name: "Champagne Royal",
-      tag: "ELEGANT & GOLDEN",
-      desc: "Tampilan premium bertema champagne gold dan krem. Menghadirkan kesan mewah, anggun, dan eksklusif untuk acara resepsi formal.",
-      bg: "bg-[#FAF3DD]",
-      textColor: "text-[#665511]",
-      accentBg: "bg-[#D4AF37]",
-      accentText: "text-on-background",
-      previewText: "Rama & Shinta",
-      fontStyle: "font-serif italic",
-      accentBorder: "border-[#D4AF37]"
-    }
-  ];
+  useEffect(() => {
+    fetch('/data/templates.yml')
+      .then(res => res.text())
+      .then(text => {
+        const data = parse(text);
+        if (data && data.templates) {
+          setThemes(data.templates);
+        }
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error("Error loading themes:", err);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) {
+    return (
+      <section id="themes" className="py-24 bg-surface px-gutter border-b-4 border-on-background flex items-center justify-center">
+        <div className="font-display-lg text-2xl uppercase animate-pulse">Loading Themes...</div>
+      </section>
+    );
+  }
 
   return (
     <section id="themes" className="py-24 bg-surface px-gutter border-b-4 border-on-background">
@@ -73,7 +63,7 @@ export default function Themes() {
         <div className="grid md:grid-cols-3 gap-10">
           {themes.map((theme, index) => (
             <div 
-              key={index}
+              key={theme.id || index}
               onClick={() => setSelectedTheme(index)}
               className={`brutalist-card brutalist-card-hover bg-surface-container-low p-6 cursor-pointer flex flex-col justify-between transition-all ${
                 selectedTheme === index ? 'border-primary ring-2 ring-primary bg-surface' : ''
@@ -103,9 +93,15 @@ export default function Themes() {
                 </div>
 
                 <div className="w-full flex justify-center z-10">
-                  <div className={`px-4 py-1.5 ${theme.accentBg} ${theme.accentText} text-[8px] font-label-bold brutalist-border scale-90`}>
+                  <button 
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigate(`/demo/${theme.id}`);
+                    }}
+                    className={`px-4 py-1.5 ${theme.accentBg} ${theme.accentText} text-[8px] font-label-bold brutalist-border scale-90 hover:scale-100 transition-transform`}
+                  >
                     LIHAT LIVE DEMO
-                  </div>
+                  </button>
                 </div>
               </div>
 
@@ -127,7 +123,13 @@ export default function Themes() {
 
                 <div className="pt-4 flex items-center justify-between border-t-2 border-surface-container-highest">
                   <span className="font-label-bold text-xs text-on-surface-variant">Rekomendasi Tema</span>
-                  <button className="px-4 py-2 bg-on-background text-surface font-label-bold text-xs uppercase brutalist-border hover:bg-primary hover:text-on-primary transition-all">
+                  <button 
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigate(`/demo/${theme.id}`);
+                    }}
+                    className="px-4 py-2 bg-on-background text-surface font-label-bold text-xs uppercase brutalist-border hover:bg-primary hover:text-on-primary transition-all"
+                  >
                     Pilih Desain
                   </button>
                 </div>
