@@ -9,20 +9,23 @@ Desain ini menggabungkan layout editorial modern, garis tepi tebal khas brutalis
 ## ✨ Fitur Utama
 
 - 🎨 **Premium Wedding Brutalist Palette** — Skema warna yang dikurasi khusus dengan perpaduan *Deep Forest Green*, *Warm Terracotta*, *Champagne Gold*, dan *Soft Warm Paper*.
-- 📱 **Interactive Live Mockup** — Simulasi undangan fisik interaktif pada layar smartphone di halaman utama, lengkap dengan hitung mundur (countdown) waktu nyata, tombol RSVP, dan indikator lagu latar.
-- ⚙️ **Smooth FAQ Accordion** — Transisi accordion modern berbasis CSS grid-rows untuk ekspansi tinggi yang mulus tanpa hentakan instan.
-- 💳 **Rupiah (IDR) Pricing System** — Paket harga transparan yang disesuaikan untuk pasar lokal Indonesia (*Standard Gratis*, *Premium Rp 149rb*, dan *Eksklusif Rp 399rb*).
-- 🧭 **Dynamic Active Section Tracker** — Menu navigasi yang secara otomatis mendeteksi posisi scroll layar pengguna dan menyoroti halaman yang aktif.
-- ⚡ **Mobile First & Responsive** — Tampilan yang dioptimalkan penuh untuk kenyamanan akses pada perangkat mobile tamu undangan.
+- 📱 **Interactive Live Mockup** — Simulasi undangan digital pada frame smartphone di halaman utama, lengkap dengan hitung mundur (countdown) waktu nyata, tombol RSVP, dan indikator audio.
+- 🖼️ **Live Demo Device Switcher** — Preview interaktif untuk setiap tema undangan (*Sage Ethereal*, *Terracotta Bold*, dan *Champagne Royal*) dengan mode tampilan **Mobile** dan **Desktop** di `/demo/:id`.
+- ⚙️ **Smooth FAQ Accordion** — Transisi accordion modern berbasis CSS `grid-rows` untuk ekspansi tinggi yang mulus.
+- 💳 **Rupiah (IDR) Pricing System** — Paket harga transparan untuk pasar Indonesia (*Standard Gratis*, *Premium Rp 149k*, dan *Eksklusif Rp 399k*).
+- 🧭 **Dynamic Active Section Tracker** — Navigasi sticky yang otomatis mendeteksi section aktif saat scroll (`useScrollSpy`).
+- ⚡ **Modular, Ringan & Aksesibel** — Route dan template dimuat dengan `React.lazy`, ikon menggunakan inline SVG ringan (`Icon.jsx`), serta mendukung `prefers-reduced-motion` dan struktur heading/kontras WCAG.
 
 ---
 
 ## 🛠️ Tech Stack & Font
 
 Aplikasi ini dibangun menggunakan teknologi modern:
-- **Core**: React + Vite (HMR enabled)
-- **Styling**: Tailwind CSS + Custom Brutalist Utility
-- **Typography**: 
+- **Core**: React 19, React Router DOM, Vite (HMR + code-splitting)
+- **Styling**: Tailwind CSS + Custom Neo-Brutalist Utilities
+- **Iconography**: Custom Inline SVG Component (`src/components/ui/Icon.jsx`)
+- **Code Quality**: ESLint (`eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`)
+- **Typography**:
   - **Anybody** (Headline & Display font)
   - **Hanken Grotesk** (Body font)
   - **Space Grotesk** (Label & Button font)
@@ -34,7 +37,7 @@ Aplikasi ini dibangun menggunakan teknologi modern:
 ### 1. Kloning Repositori
 ```bash
 git clone https://github.com/Alifian-Zulfaani/zoejeton-public.git
-cd zoejeton
+cd zoejeton-public
 ```
 
 ### 2. Instalasi Dependensi
@@ -46,12 +49,27 @@ npm install
 ```bash
 npm run dev
 ```
-Aplikasi akan dapat diakses secara default di `http://localhost:5173`.
+Aplikasi dapat diakses secara default di `http://localhost:5173`.
 
-### 4. Build Produksi
+### 4. Lint & Build Produksi
 ```bash
+npm run lint
 npm run build
+npm run preview
 ```
+
+---
+
+## 🗺️ Route & Menambah Tema Baru
+
+- `/` — Landing page utama (`Home.jsx`)
+- `/demo/:id` — Halaman preview interaktif Mobile/Desktop (`LiveDemo.jsx`)
+- `/template/:id` — Tampilan langsung template undangan (`TemplateViewer.jsx`)
+
+Untuk menambahkan tema undangan baru:
+1. Buat komponen template di `src/templates/` (dapat memakai wrapper `InvitationShell` dan `MapEmbed`).
+2. Daftarkan metadata tema di `src/data/templates.js`.
+3. Daftarkan komponen lazy-nya di `src/data/templatesRegistry.js`.
 
 ---
 
